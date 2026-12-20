@@ -2,6 +2,14 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>チェス vs CPU</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f4a3e">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="チェス">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="ブラウザで遊べるチェスゲーム。白か黒を選んでCPUと対戦でき、難易度は3段階。キャスリング、アンパッサン、プロモーション、チェックメイトなど正式ルールに対応。苔色の落ち着いた盤面で、一手戻すこともできる。各手の解説、悪手の判定、ヒント、評価バーつき。終局後は全手の振り返りと棋譜(PGN)の出力ができる。">
 <style>
 :root{--bg:#eef0ea;--ink:#1d2420;--mute:#5d675f;--panel:#fbfcf8;--line:#cdd4c8;--lt:#dde4d2;--dk:#6b8a74;--sel:rgba(255,205,40,.7);--last:rgba(255,230,90,.4);--chk:rgba(215,50,50,.7);--acc:#2f5d50;--accx:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -201,4 +209,5 @@ $('rvg').onclick=e=>{if(rv<0)return;const r=e.currentTarget.getBoundingClientRec
 $('pgnb').onclick=pgnOpen;$('pgnx').onclick=()=>$('pgn').classList.remove('on');$('pgnc').onclick=pgnCopy;$('pgns').onclick=pgnSave;
 (async()=>{try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){dl=null}if(!dl)$('pgns').hidden=true})();
 document.addEventListener('keydown',e=>{if(rv<0||$('pgn').classList.contains('on'))return;if(e.key==='ArrowLeft'){rvGo(rv-1);e.preventDefault()}if(e.key==='ArrowRight'){rvGo(rv+1);e.preventDefault()}});newGame();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
